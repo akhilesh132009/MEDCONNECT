@@ -10,7 +10,9 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const DATA_FILE = path.join(__dirname, 'orders.json');
+const DATA_FILE = process.env.VERCEL
+  ? '/tmp/orders.json'
+  : path.join(__dirname, 'orders.json');
 
 const razorpay =
   process.env.RAZORPAY_KEY_ID &&
@@ -101,7 +103,9 @@ app.post(
 );
 
 app.use(express.json({ limit: '30kb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 /* CREATE SUBSCRIPTION */
 
