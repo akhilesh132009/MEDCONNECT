@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Affordable professional websites for medical stores and agencies.">
+<title>Med Connect | Medical Website Services</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+:root {
+  --green:#16845d;
+  --dark:#123b2e;
+  --light:#f1f8f4;
+  --text:#25352d;
+  --muted:#68756e;
+  --border:#e4ece7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.6}
+.container{width:min(1120px,90%);margin:auto}
+
+/* HEADER */
+
+header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.navbar{
+  height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+}
+.logo{
+  font-size:25px;
+  font-weight:800;
+  color:var(--dark);
+  text-decoration:none;
+}
+.logo span{color:var(--green)}
+.menu-btn{
+  border:0;
+  background:none;
+  font-size:29px;
+  color:var(--dark);
+  cursor:pointer;
+  padding:8px 12px;
+}
+.nav-links{
+  display:none;
+  position:absolute;
+  top:70px;
+  right:0;
+  width:220px;
+  padding:15px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  flex-direction:column;
+  gap:8px;
+}
+.nav-links.open{display:flex}
+.nav-links a{
+  text-decoration:none;
+  color:var(--dark);
+  padding:9px;
+  border-radius:6px;
+}
+.nav-links a:hover{background:var(--light)}
+.nav-links .enquiry{
+  background:var(--green);
+  color:white;
+  text-align:center;
+}
+
+/* BUTTONS */
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:13px 24px;
+  background:var(--green);
+  color:white;
+  text-decoration:none;
+  border:0;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+.btn:hover{background:var(--dark)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-outline{
+  background:white;
+  color:var(--green);
+  border:1px solid var(--green);
+}
+
+/* HERO */
+
+.hero{background:var(--light);padding:75px 0}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
+}
+.eyebrow{
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:15px;
+}
+h1{
+  color:var(--dark);
+  font-size:clamp(36px,5vw,56px);
+  line-height:1.13;
+  margin-bottom:20px;
+}
+.hero p{color:var(--muted);margin-bottom:24px}
+.hero-image{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 12px 35px rgba(0,0,0,.1);
+}
+.price-hint{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* GENERAL SECTIONS */
+
+section{padding:70px 0}
+.section-head{
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 35px;
+}
+.section-head h2{
+  color:var(--dark);
+  font-size:32px;
+  margin-bottom:10px;
+}
+.section-head p{color:var(--muted)}
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#fff;
+}
+.card-icon{font-size:27px;margin-bottom:12px}
+.card h3{color:var(--dark);margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px}
+.light-section{background:var(--light)}
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.business-card{
+  background:white;
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.business-card h3{color:var(--dark);margin-bottom:12px}
+.business-card li{
+  color:var(--muted);
+  margin:8px 0;
+  margin-left:20px;
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.step{text-align:center;padding:15px}
+.step-number{
+  background:var(--light);
+  color:var(--green);
+  border-radius:50%;
+  width:45px;height:45px;
+  display:grid;place-items:center;
+  margin:0 auto 12px;
+  font-weight:bold;
+}
+.step h3{font-size:16px;color:var(--dark)}
+.step p{font-size:13px;color:var(--muted)}
+
+/* PRICING */
+
+.pricing-card{
+  max-width:440px;
+  margin:auto;
+  padding:32px;
+  border:2px solid var(--green);
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 12px 35px rgba(0,0,0,.06);
+}
+.plan-name{text-align:center;color:var(--green);font-weight:bold}
+.price{
+  text-align:center;
+  font-size:45px;
+  color:var(--dark);
+  font-weight:800;
+  margin:8px 0;
+}
+.price small{font-size:15px;color:var(--muted);font-weight:400}
+.price-description{text-align:center;color:var(--muted);font-size:14px}
+.features{list-style:none;margin:22px 0}
+.features li{
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.features li:before{content:"✓ ";color:var(--green);font-weight:bold}
+.small-note{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+
+/* CHECKOUT */
+
+.checkout-wrap{max-width:760px;margin:auto}
+.checkout-card{
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 10px 35px rgba(0,0,0,.06);
+}
+.progress{
+  display:flex;
+  gap:8px;
+  margin-bottom:25px;
+}
+.progress span{
+  flex:1;
+  text-align:center;
+  padding:10px 4px;
+  border-radius:7px;
+  background:#f2f4f3;
+  color:#87918b;
+  font-size:12px;
+  font-weight:bold;
+}
+.progress span.active{background:#e5f4ec;color:var(--green)}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field.full{grid-column:1/-1}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce6df;
+  border-radius:8px;
+  font:inherit;
+  font-size:14px;
+}
+textarea{min-height:85px;resize:vertical}
+.form-actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.summary{display:none}
+.summary.show{display:block}
+.summary-list{
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin:20px 0;
+  overflow:hidden;
+}
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.summary-row:last-child{border:0}
+.summary-row span:first-child{color:var(--muted)}
+.summary-row span:last-child{
+  font-weight:bold;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+.summary-total{background:var(--light)}
+.consent{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:13px;
+  color:var(--muted);
+}
+.consent input{width:auto;margin-top:5px}
+.message{
+  display:none;
+  padding:13px;
+  border-radius:8px;
+  margin-top:15px;
+  font-size:13px;
+}
+.message.show{display:block}
+.message.error{background:#fff0ef;color:#a22b24}
+.message.success{background:#eaf7ef;color:#176b43}
+.success-panel{display:none;text-align:center;padding:25px}
+.success-panel.show{display:block}
+.success-icon{
+  width:55px;height:55px;border-radius:50%;
+  display:grid;place-items:center;
+  margin:0 auto 15px;
+  background:#e5f4ec;color:var(--green);
+  font-size:28px;
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:35px 0;
+}
+footer p{color:#d0ddd5;font-size:13px;margin-top:10px}
+footer a{color:white;text-decoration:none;margin:0 8px;font-size:13px}
+footer .legal{font-size:11px;max-width:750px;margin:15px auto}
+
+@media(max-width:760px){
+  .hero{padding:50px 0}
+  .hero-grid{grid-template-columns:1fr;gap:25px}
+  .hero-image{height:230px}
+  section{padding:55px 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .section-head h2{font-size:27px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .checkout-card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+
+      <a href="#home" class="logo">
+        Med <span>Connect</span>
+      </a>
+
+      <button class="menu-btn" type="button"
+        onclick="toggleMenu()" aria-label="Open menu">
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#business" onclick="closeMenu()">Businesses</a>
+        <a href="#pricing" onclick="closeMenu()">Pricing</a>
+        <a href="#order" class="enquiry" onclick="closeMenu()">Enquiry</a>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow">DIGITAL SOLUTIONS FOR MEDICAL BUSINESSES</div>
+
+      <h1>
+        Your Medical Business.<br>
+        Your Website.<br>
+        Your Online Presence.
+      </h1>
+
+      <p>
+        Get a professional website for your medical store
+        or pharmaceutical agency. Build your online business
+        presence with Med Connect.
+      </p>
+
+      <a href="#order" class="btn">Get Started</a>
+
+      <div class="price-hint">Plans starting at ₹399 per month</div>
+    </div>
+
+    <div>
+      <img class="hero-image"
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000"
+        alt="Healthcare professional">
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Services</h2>
+      <p>Everything your medical business needs to build an online presence.</p>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Business Website</h3>
+        <p>A professional website for your medical business.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>Medicine Catalogue</h3>
+        <p>Display permitted medicine and product information.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📨</div>
+        <h3>Customer Enquiries</h3>
+        <p>Collect enquiries directly through your website.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <h3>Business Location</h3>
+        <p>Show your business address and contact details.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>Product Catalogue</h3>
+        <p>Display your available products and business details.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Responsive websites for mobile, tablet and desktop.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="light-section" id="business">
+  <div class="container">
+    <div class="section-head">
+      <h2>Who Can Use Our Services?</h2>
+      <p>Solutions for retail and wholesale medical businesses.</p>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="business-card">
+        <h3>Retail Medical Stores</h3>
+        <ul>
+          <li>Store profile and information</li>
+          <li>Medicine catalogue</li>
+          <li>Product availability enquiries</li>
+          <li>Customer enquiry form</li>
+          <li>Business location and contact</li>
+        </ul>
+      </div>
+
+      <div class="business-card">
+        <h3>Wholesale Medical Agencies</h3>
+        <ul>
+          <li>Agency profile</li>
+          <li>Product catalogue</li>
+          <li>Retailer enquiries</li>
+          <li>Bulk order enquiries</li>
+          <li>Business contact information</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <h2>How It Works</h2>
+      <p>Start your online business presence in four simple steps.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Choose a Plan</h3>
+        <p>Select your monthly subscription.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Submit Details</h3>
+        <p>Enter your business information.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Make Payment</h3>
+        <p>Complete secure online checkout.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Website Setup</h3>
+        <p>We review and prepare your website.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light-section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>Simple and Affordable Pricing</h2>
+      <p>Start your medical business website at an affordable price.</p>
+    </div>
+
+    <div class="pricing-card">
+      <div class="plan-name">STARTER WEBSITE PLAN</div>
+
+      <div class="price">₹399 <small>/ month</small></div>
+
+      <p class="price-description">
+        Professional website services for your business.
+      </p>
+
+      <ul class="features">
+        <li>Business website</li>
+        <li>Mobile-friendly design</li>
+        <li>Medicine catalogue</li>
+        <li>Customer enquiry form</li>
+        <li>Business contact information</li>
+        <li>Basic website updates</li>
+        <li>Hosting and maintenance</li>
+      </ul>
+
+      <a href="#order" class="btn" style="width:100%">
+        Get Started
+      </a>
+
+      <p class="small-note">
+        Domain registration and extra services may cost separately.
+        Confirm the service scope before subscribing.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="container checkout-wrap">
+
+    <div class="section-head">
+      <h2>Get Your Medical Business Website</h2>
+      <p>Submit your details, review your order and pay on this website.</p>
+    </div>
+
+    <div class="checkout-card">
+
+      <div class="progress">
+        <span id="step1" class="active">1. Details</span>
+        <span id="step2">2. Review</span>
+        <span id="step3">3. Payment</span>
+      </div>
+
+      <form id="customerForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="fullName">Full name *</label>
+            <input id="fullName" required maxlength="80"
+              autocomplete="name" placeholder="Your full name">
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile number *</label>
+            <input id="mobile" required maxlength="10"
+              pattern="[0-9]{10}" inputmode="numeric"
+              autocomplete="tel" placeholder="10 digit mobile number">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email" type="email" required maxlength="120"
+              autocomplete="email" placeholder="Your email">
+          </div>
+
+          <div class="field">
+            <label for="businessType">Business type *</label>
+            <select id="businessType" required>
+              <option value="">Select business type</option>
+              <option>Retail Medical Store</option>
+              <option>Wholesale Medical Agency</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="businessName">Business name *</label>
+            <input id="businessName" required maxlength="120"
+              placeholder="Your business name">
+          </div>
+
+          <div class="field">
+            <label for="city">City / District *</label>
+            <input id="city" required maxlength="80"
+              placeholder="Your city">
+          </div>
+
+          <div class="field full">
+            <label for="address">Business address *</label>
+            <textarea id="address" required maxlength="500"
+              placeholder="Complete business address"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="licence">Drug licence number</label>
+            <input id="licence" maxlength="80"
+              placeholder="Licence number">
+          </div>
+
+          <div class="field">
+            <label for="websiteName">Preferred website name</label>
+            <input id="websiteName" maxlength="80"
+              placeholder="Optional">
+          </div>
+
+          <div class="field full">
+            <label for="requirements">Additional requirements</label>
+            <textarea id="requirements" maxlength="1000"
+              placeholder="Any extra requirements"></textarea>
+          </div>
+
+        </div>
+
+        <p class="note">* Required fields.</p>
+
+        <div class="form-actions" style="justify-content:flex-end">
+          <button class="btn" type="submit">Review Order</button>
+        </div>
+
+      </form>
+
+      <div class="summary" id="summary">
+        <h3 style="color:var(--dark)">Review Your Order</h3>
+        <p class="note">Please check all details before payment.</p>
+
+        <div class="summary-list" id="summaryList"></div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span>
+            I agree to the ₹399 monthly subscription, recurring payment
+            terms, cancellation policy and service terms.
+          </span>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="editButton">
+            Edit Details
+          </button>
+
+          <button type="button" class="btn" id="payButton">
+            Pay ₹399 / month
+          </button>
+        </div>
+      </div>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+
+      <div class="success-panel" id="successPanel">
+        <div class="success-icon">✓</div>
+        <h2 style="color:var(--dark)">Payment Verified</h2>
+        <p>Your subscription payment was verified.</p>
+        <p id="reference" class="note"></p>
+      </div>
+
+    </div>
+
+    <p class="small-note">
+      Secure checkout is provided through Razorpay.
+    </p>
+
+  </div>
+</section>
+
+<section id="terms">
+  <div class="container section-head">
+    <h2>Subscription Terms</h2>
+    <p>
+      The ₹399 plan is a monthly recurring subscription.
+      Cancellation, renewal, domain charges, hosting and included
+      services must be explained before payment. Website setup is
+      subject to business information and applicable legal requirements.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <a href="#home" class="logo" style="color:white">
+      Med <span>Connect</span>
+    </a>
+
+    <p>Digital solutions for medical businesses.</p>
+
+    <p>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#order">Enquiry</a>
+      <a href="#terms">Terms</a>
+    </p>
+
+    <p>© <span id="year"></span> Med Connect. All rights reserved.</p>
+
+    <p class="legal">
+      Med Connect provides digital website services. It does not grant
+      permission to sell or dispense medicines. Each business is
+      responsible for its own licences and applicable legal compliance.
+    </p>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('customerForm');
+const summary = document.getElementById('summary');
+const message = document.getElementById('message');
+const payButton = document.getElementById('payButton');
+
+let customer = null;
+let subscriptionId = null;
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+/* MENU */
+
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function closeMenu(){
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+/* FORM HELPERS */
+
+function getValue(id){
+  return document.getElementById(id).value.trim();
+}
+
+function showMessage(text,type='error'){
+  message.textContent=text;
+  message.className='message show '+type;
+}
+
+function clearMessage(){
+  message.textContent='';
+  message.className='message';
+}
+
+/* CUSTOMER DETAILS */
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  clearMessage();
+
+  if(!form.reportValidity()) return;
+
+  customer={
+    fullName:getValue('fullName'),
+    mobile:getValue('mobile'),
+    email:getValue('email'),
+    businessType:getValue('businessType'),
+    businessName:getValue('businessName'),
+    city:getValue('city'),
+    address:getValue('address'),
+    licence:getValue('licence'),
+    websiteName:getValue('websiteName'),
+    requirements:getValue('requirements')
+  };
+
+  renderSummary();
+
+  form.style.display='none';
+  summary.classList.add('show');
+
+  document.getElementById('step1').classList.remove('active');
+  document.getElementById('step2').classList.add('active');
+
+  document.getElementById('order').scrollIntoView({
+    behavior:'smooth'
+  });
+});
+
+/* ORDER SUMMARY */
+
+function renderSummary(){
+  const list=document.getElementById('summaryList');
+  list.replaceChildren();
+
+  const fields=[
+    ['Name',customer.fullName],
+    ['Mobile',customer.mobile],
+    ['Email',customer.email],
+    ['Business type',customer.businessType],
+    ['Business name',customer.businessName],
+    ['City',customer.city],
+    ['Address',customer.address],
+    ['Drug licence',customer.licence || 'Not provided'],
+    ['Website name',customer.websiteName || 'Not provided'],
+    ['Requirements',customer.requirements || 'Not provided'],
+    ['Monthly subscription','₹399']
+  ];
+
+  fields.forEach(([label,value])=>{
+    const row=document.createElement('div');
+    row.className='summary-row';
+
+    const left=document.createElement('span');
+    left.textContent=label;
+
+    const right=document.createElement('span');
+    right.textContent=value;
+
+    row.append(left,right);
+    list.appendChild(row);
+  });
+
+  list.lastChild.classList.add('summary-total');
+}
+
+/* EDIT */
+
+document.getElementById('editButton').addEventListener('click',()=>{
+  summary.classList.remove('show');
+  form.style.display='block';
+  document.getElementById('consent').checked=false;
+
+  document.getElementById('step2').classList.remove('active');
+  document.getElementById('step1').classList.add('active');
+
+  clearMessage();
+});
+
+/* PAYMENT */
+
+payButton.addEventListener('click',async()=>{
+  clearMessage();
+
+  if(!document.getElementById('consent').checked){
+    showMessage('Please accept the subscription terms first.');
+    return;
+  }
+
+  if(!customer){
+    showMessage('Please enter your details first.');
+    return;
+  }
+
+  payButton.disabled=true;
+  payButton.textContent='Preparing checkout...';
+
+  try{
+    const response=await fetch('/api/create-subscription',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(customer)
+    });
+
+    const result=await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || 'Could not create subscription.');
+    }
+
+    subscriptionId=result.subscriptionId;
+
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step3').classList.add('active');
+
+    const options={
+      key:result.keyId,
+      subscription_id:result.subscriptionId,
+      name:'Med Connect',
+      description:'Medical website subscription ₹399/month',
+
+      prefill:{
+        name:customer.fullName,
+        email:customer.email,
+        contact:customer.mobile
+      },
+
+      theme:{color:'#16845d'},
+
+      handler:async function(payment){
+        try{
+          const verify=await fetch('/api/verify-subscription',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+              subscriptionId:subscriptionId,
+              paymentId:payment.razorpay_payment_id,
+              signature:payment.razorpay_signature
+            })
+          });
+
+          const data=await verify.json();
+
+          if(!verify.ok){
+            throw new Error(data.error || 'Verification failed.');
+          }
+
+          summary.classList.remove('show');
+          message.className='message';
+
+          document.getElementById('successPanel').classList.add('show');
+          document.getElementById('reference').textContent=
+            'Subscription ID: '+subscriptionId;
+
+        }catch(error){
+          showMessage(error.message);
+        }finally{
+          payButton.disabled=false;
+          payButton.textContent='Pay ₹399 / month';
+        }
+      },
+
+      modal:{
+        ondismiss:function(){
+          payButton.disabled=false;
+          payButton.textContent='Pay ₹399 / month';
+          showMessage('Checkout closed. You can try again.');
+        }
+      }
+    };
+
+    const checkout=new Razorpay(options);
+
+    checkout.on('payment.failed',function(event){
+      showMessage(
+        event.error.description || 'Payment failed. Please try again.'
+      );
+      payButton.disabled=false;
+      payButton.textContent='Pay ₹399 / month';
+    });
+
+    checkout.open();
+
+  }catch(error){
+    showMessage(error.message);
+    payButton.disabled=false;
+    payButton.textContent='Pay ₹399 / month';
+  }
+});
+</script>
+
+</body>
+</html>
