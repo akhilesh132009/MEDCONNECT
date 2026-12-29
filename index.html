@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Affordable professional websites for medical stores and agencies.">
 <title>Med Connect | Medical Website Services</title>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root {
@@ -336,6 +335,16 @@ textarea{min-height:85px;resize:vertical}
   font-size:28px;
 }
 
+
+/* UPI QR + WHATSAPP */
+.upi-box{text-align:center;border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:20px;background:#fff}
+.upi-qr{display:flex;justify-content:center;margin:14px auto;min-height:200px}
+.upi-qr img,.upi-qr canvas{width:200px;height:200px}
+.upi-number{font-size:20px;font-weight:800;color:var(--dark);letter-spacing:.5px}
+.payment-panel{display:none}
+.payment-panel.show{display:block}
+.whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:200;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.btn-whatsapp{background:#25d366;width:100%;margin-top:10px}
 /* FOOTER */
 
 footer{
@@ -411,6 +420,7 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
       </p>
 
       <a href="#order" class="btn">Get Started</a>
+      <a href="https://wa.me/917307118734?text=Hello%2C%20I%20want%20to%20enquire%20about%20MedConnect%20website." target="_blank" rel="noopener" class="btn" style="background:#25d366;margin-left:8px">WhatsApp Enquiry</a>
 
       <div class="price-hint">Plans starting at ₹399 per month</div>
     </div>
@@ -531,7 +541,7 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
       <div class="step">
         <div class="step-number">3</div>
         <h3>Make Payment</h3>
-        <p>Complete secure online checkout.</p>
+        <p>Pay by UPI QR code.</p>
       </div>
 
       <div class="step">
@@ -572,6 +582,17 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
       <a href="#order" class="btn" style="width:100%">
         Get Started
       </a>
+
+      <div class="upi-box">
+        <h3 style="color:var(--dark)">Pay by UPI QR</h3>
+        <p class="note">Scan this QR code to pay ₹399.</p>
+        <div class="upi-qr" id="pricingQr"></div>
+        <p>UPI number</p>
+        <p class="upi-number">7307118734</p>
+        <p class="note">7307118734@upi</p>
+        <a class="btn" style="width:100%;margin-top:12px" href="upi://pay?pa=7307118734@upi&amp;pn=MedConnect&amp;am=399&amp;cu=INR">Pay ₹399 by UPI App</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/917307118734?text=Hello%2C%20I%20want%20to%20enquire%20about%20MedConnect%20website." target="_blank" rel="noopener">Enquiry on WhatsApp</a>
+      </div>
 
       <p class="small-note">
         Domain registration and extra services may cost separately.
@@ -684,8 +705,7 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
         <label class="consent">
           <input type="checkbox" id="consent">
           <span>
-            I agree to the ₹399 monthly subscription, recurring payment
-            terms, cancellation policy and service terms.
+            I agree to the ₹399 monthly plan and service terms.
           </span>
         </label>
 
@@ -695,8 +715,27 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
           </button>
 
           <button type="button" class="btn" id="payButton">
-            Pay ₹399 / month
+            Pay ₹399 by UPI QR
           </button>
+        </div>
+      </div>
+
+      <div class="payment-panel" id="paymentPanel">
+        <div class="upi-box">
+          <h3 style="color:var(--dark)">Pay ₹399 by UPI QR</h3>
+          <p class="note">Scan the QR code with any UPI app, or tap the pay button on your phone.</p>
+          <div class="upi-qr" id="orderQr"></div>
+          <p>UPI number</p>
+          <p class="upi-number">7307118734</p>
+          <p class="note">7307118734@upi</p>
+          <p class="note" id="orderReference"></p>
+          <a class="btn" id="upiPayLink" style="width:100%;margin-top:12px" href="upi://pay?pa=7307118734@upi&amp;pn=MedConnect&amp;am=399&amp;cu=INR">Pay ₹399 by UPI App</a>
+          <div class="field" style="text-align:left;margin-top:18px">
+            <label for="utr">After payment, enter UTR / transaction ID</label>
+            <input id="utr" maxlength="40" placeholder="UTR number">
+          </div>
+          <button type="button" class="btn" id="paidButton" style="width:100%;margin-top:12px">I Have Paid</button>
+          <a class="btn btn-whatsapp" href="https://wa.me/917307118734?text=Hello%2C%20I%20want%20to%20enquire%20about%20MedConnect%20website." target="_blank" rel="noopener">Enquiry on WhatsApp</a>
         </div>
       </div>
 
@@ -704,15 +743,15 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
 
       <div class="success-panel" id="successPanel">
         <div class="success-icon">✓</div>
-        <h2 style="color:var(--dark)">Payment Verified</h2>
-        <p>Your subscription payment was verified.</p>
+        <h2 style="color:var(--dark)">Thank You</h2>
+        <p>Your payment details are received. We will check and contact you.</p>
         <p id="reference" class="note"></p>
       </div>
 
     </div>
 
     <p class="small-note">
-      Secure checkout is provided through Razorpay.
+      Pay by UPI QR on number 7307118734. For enquiry, message on WhatsApp on the same number.
     </p>
 
   </div>
@@ -722,8 +761,8 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
   <div class="container section-head">
     <h2>Subscription Terms</h2>
     <p>
-      The ₹399 plan is a monthly recurring subscription.
-      Cancellation, renewal, domain charges, hosting and included
+      The ₹399 plan is a monthly plan. Payment is by UPI QR.
+      Renewal, domain charges, hosting and included
       services must be explained before payment. Website setup is
       subject to business information and applicable legal requirements.
     </p>
@@ -744,7 +783,7 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
       <a href="#home">Home</a>
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
-      <a href="#order">Enquiry</a>
+      <a href="https://wa.me/917307118734?text=Hello%2C%20I%20want%20to%20enquire%20about%20MedConnect%20website." target="_blank" rel="noopener">WhatsApp Enquiry</a>
       <a href="#terms">Terms</a>
     </p>
 
@@ -757,6 +796,7 @@ footer .legal{font-size:11px;max-width:750px;margin:15px auto}
     </p>
   </div>
 </footer>
+<a class="whatsapp-float" href="https://wa.me/917307118734?text=Hello%2C%20I%20want%20to%20enquire%20about%20MedConnect%20website." target="_blank" rel="noopener">WhatsApp Enquiry</a>
 
 <script>
 const form = document.getElementById('customerForm');
@@ -765,10 +805,28 @@ const message = document.getElementById('message');
 const payButton = document.getElementById('payButton');
 
 let customer = null;
-let subscriptionId = null;
+let orderReference = null;
 
 document.getElementById('year').textContent =
   new Date().getFullYear();
+
+const UPI_ID = '7307118734@upi';
+function upiLink(reference){
+  let link = 'upi://pay?pa=' + UPI_ID + '&pn=MedConnect&am=399&cu=INR';
+  if(reference) link += '&tn=' + encodeURIComponent('MedConnect ' + reference);
+  return link;
+}
+function makeQr(id, reference){
+  const box = document.getElementById(id);
+  if(!box) return;
+  box.innerHTML = '';
+  if(window.QRCode){
+    new QRCode(box, {text: upiLink(reference), width:200, height:200, correctLevel: QRCode.CorrectLevel.M});
+  } else {
+    box.textContent = 'UPI: ' + UPI_ID;
+  }
+}
+makeQr('pricingQr');
 
 /* MENU */
 
@@ -886,7 +944,7 @@ payButton.addEventListener('click',async()=>{
   clearMessage();
 
   if(!document.getElementById('consent').checked){
-    showMessage('Please accept the subscription terms first.');
+    showMessage('Please accept the plan terms first.');
     return;
   }
 
@@ -896,98 +954,63 @@ payButton.addEventListener('click',async()=>{
   }
 
   payButton.disabled=true;
-  payButton.textContent='Preparing checkout...';
+  payButton.textContent='Saving your order...';
 
   try{
-    const response=await fetch('/api/create-subscription',{
+    const response=await fetch('/api/create-order',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(customer)
     });
-
     const result=await response.json();
-
     if(!response.ok){
-      throw new Error(result.error || 'Could not create subscription.');
+      throw new Error(result.error || 'Could not save your order.');
     }
-
-    subscriptionId=result.subscriptionId;
-
+    orderReference=result.reference;
     document.getElementById('step2').classList.remove('active');
     document.getElementById('step3').classList.add('active');
-
-    const options={
-      key:result.keyId,
-      subscription_id:result.subscriptionId,
-      name:'Med Connect',
-      description:'Medical website subscription ₹399/month',
-
-      prefill:{
-        name:customer.fullName,
-        email:customer.email,
-        contact:customer.mobile
-      },
-
-      theme:{color:'#16845d'},
-
-      handler:async function(payment){
-        try{
-          const verify=await fetch('/api/verify-subscription',{
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({
-              subscriptionId:subscriptionId,
-              paymentId:payment.razorpay_payment_id,
-              signature:payment.razorpay_signature
-            })
-          });
-
-          const data=await verify.json();
-
-          if(!verify.ok){
-            throw new Error(data.error || 'Verification failed.');
-          }
-
-          summary.classList.remove('show');
-          message.className='message';
-
-          document.getElementById('successPanel').classList.add('show');
-          document.getElementById('reference').textContent=
-            'Subscription ID: '+subscriptionId;
-
-        }catch(error){
-          showMessage(error.message);
-        }finally{
-          payButton.disabled=false;
-          payButton.textContent='Pay ₹399 / month';
-        }
-      },
-
-      modal:{
-        ondismiss:function(){
-          payButton.disabled=false;
-          payButton.textContent='Pay ₹399 / month';
-          showMessage('Checkout closed. You can try again.');
-        }
-      }
-    };
-
-    const checkout=new Razorpay(options);
-
-    checkout.on('payment.failed',function(event){
-      showMessage(
-        event.error.description || 'Payment failed. Please try again.'
-      );
-      payButton.disabled=false;
-      payButton.textContent='Pay ₹399 / month';
-    });
-
-    checkout.open();
-
+    summary.classList.remove('show');
+    document.getElementById('paymentPanel').classList.add('show');
+    document.getElementById('orderReference').textContent='Order reference: '+orderReference;
+    document.getElementById('upiPayLink').href=upiLink(orderReference);
+    makeQr('orderQr', orderReference);
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
   }catch(error){
     showMessage(error.message);
+  }finally{
     payButton.disabled=false;
-    payButton.textContent='Pay ₹399 / month';
+    payButton.textContent='Pay ₹399 by UPI QR';
+  }
+});
+
+document.getElementById('paidButton').addEventListener('click',async()=>{
+  clearMessage();
+  const utr=document.getElementById('utr').value.trim();
+  if(!utr){
+    showMessage('Please enter the UTR / transaction ID after payment.');
+    return;
+  }
+  const btn=document.getElementById('paidButton');
+  btn.disabled=true;
+  btn.textContent='Sending...';
+  try{
+    const response=await fetch('/api/confirm-payment',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({reference:orderReference, utr:utr})
+    });
+    const result=await response.json();
+    if(!response.ok){
+      throw new Error(result.error || 'Could not save payment details.');
+    }
+    document.getElementById('paymentPanel').classList.remove('show');
+    document.getElementById('successPanel').classList.add('show');
+    document.getElementById('reference').textContent='Order reference: '+orderReference;
+  }catch(error){
+    showMessage(error.message);
+  }finally{
+    btn.disabled=false;
+    btn.textContent='I Have Paid';
   }
 });
 </script>

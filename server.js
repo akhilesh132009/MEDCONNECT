@@ -1,9 +1,6 @@
-
 require('dotenv').config();
 
 const express = require('express');
-const Razorpay = require('razorpay');
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -13,15 +10,6 @@ const PORT = process.env.PORT || 3000;
 const DATA_FILE = process.env.VERCEL
   ? '/tmp/orders.json'
   : path.join(__dirname, 'orders.json');
-
-const razorpay =
-  process.env.RAZORPAY_KEY_ID &&
-  process.env.RAZORPAY_KEY_SECRET
-    ? new Razorpay({
-        key_id: process.env.RAZORPAY_KEY_ID,
-        key_secret: process.env.RAZORPAY_KEY_SECRET
-      })
-    : null;
 
 function getOrders() {
   try {
@@ -39,87 +27,16 @@ function clean(value, max = 500) {
   return String(value || '').trim().slice(0, max);
 }
 
-function validSignature(expected, received) {
-  if (
-    typeof expected !== 'string' ||
-    typeof received !== 'string' ||
-    !/^[a-f0-9]{64}$/i.test(received)
-  ) return false;
-
-  return crypto.timingSafeEqual(
-    Buffer.from(expected, 'hex'),
-    Buffer.from(received, 'hex')
-  );
-}
-
-/* WEBHOOK */
-
-app.post(
-  '/api/razorpay-webhook',
-  express.raw({ type: 'application/json' }),
-  (req, res) => {
-    const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
-    const received = req.headers['x-razorpay-signature'];
-
-    if (!secret || !received) {
-      return res.status(400).send('Webhook not configured');
-    }
-
-    const expected = crypto
-      .createHmac('sha256', secret)
-      .update(req.body)
-      .digest('hex');
-
-    if (!validSignature(expected, received)) {
-      return res.status(400).send('Invalid signature');
-    }
-
-    let event;
-
-    try {
-      event = JSON.parse(req.body.toString());
-    } catch {
-      return res.status(400).send('Invalid JSON');
-    }
-
-    const entity = event.payload?.subscription?.entity;
-
-    if (entity?.id) {
-      const orders = getOrders();
-      const order = orders.find(
-        item => item.subscriptionId === entity.id
-      );
-
-      if (order) {
-        order.subscriptionStatus = entity.status;
-        order.lastWebhookEvent = event.event;
-        order.updatedAt = new Date().toISOString();
-        saveOrders(orders);
-      }
-    }
-
-    res.json({ received: true });
-  }
-);
-
 app.use(express.json({ limit: '30kb' }));
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-/* CREATE SUBSCRIPTION */
+/* CREATE ORDER (UPI QR PAYMENT) */
 
-app.post('/api/create-subscription', async (req, res) => {
+app.post('/api/create-order', (req, res) => {
   try {
-    if (
-      !razorpay ||
-      !process.env.RAZORPAY_PLAN_ID
-    ) {
-      return res.status(503).json({
-        error: 'Razorpay payment setup is incomplete.'
-      });
-    }
-
     const customer = {
       fullName: clean(req.body.fullName, 80),
       mobile: clean(req.body.mobile, 10),
@@ -147,112 +64,65 @@ app.post('/api/create-subscription', async (req, res) => {
       });
     }
 
-    const totalCount = Number(
-      process.env.RAZORPAY_TOTAL_COUNT || 120
-    );
-
-    if (!Number.isInteger(totalCount) || totalCount < 1) {
-      return res.status(400).json({
-        error: 'Invalid billing cycle configuration.'
-      });
-    }
-
     const reference =
       'MC-' + Date.now().toString(36).toUpperCase();
-
-    const subscription = await razorpay.subscriptions.create({
-      plan_id: process.env.RAZORPAY_PLAN_ID,
-      total_count: totalCount,
-      quantity: 1,
-      customer_notify: 1,
-      notes: {
-        reference,
-        business_name: customer.businessName,
-        business_type: customer.businessType
-      }
-    });
 
     const orders = getOrders();
 
     orders.push({
       reference,
       customer,
-      subscriptionId: subscription.id,
-      paymentVerified: false,
-      subscriptionStatus: subscription.status || 'created',
+      amount: 399,
+      paymentMethod: 'UPI QR',
+      upiNumber: '7307118734',
+      paymentStatus: 'pending',
       createdAt: new Date().toISOString()
     });
 
     saveOrders(orders);
 
-    res.json({
-      keyId: process.env.RAZORPAY_KEY_ID,
-      subscriptionId: subscription.id,
-      reference
-    });
-
+    res.json({ reference, amount: 399 });
   } catch (error) {
     console.error(error);
-
     res.status(500).json({
-      error: 'Could not create subscription. Please try again.'
+      error: 'Could not save your order. Please try again.'
     });
   }
 });
 
-/* VERIFY PAYMENT */
+/* CONFIRM PAYMENT (CUSTOMER ENTERS UTR) */
 
-app.post('/api/verify-subscription', (req, res) => {
+app.post('/api/confirm-payment', (req, res) => {
   try {
-    const subscriptionId = clean(req.body.subscriptionId, 100);
-    const paymentId = clean(req.body.paymentId, 100);
-    const signature = clean(req.body.signature, 200);
+    const reference = clean(req.body.reference, 100);
+    const utr = clean(req.body.utr, 40);
 
-    if (!subscriptionId || !paymentId || !signature) {
+    if (!reference || !utr) {
       return res.status(400).json({
         error: 'Missing payment information.'
       });
     }
 
     const orders = getOrders();
-
-    const order = orders.find(
-      item => item.subscriptionId === subscriptionId
-    );
+    const order = orders.find(item => item.reference === reference);
 
     if (!order) {
-      return res.status(404).json({
-        error: 'Subscription not found.'
-      });
+      return res.status(404).json({ error: 'Order not found.' });
     }
 
-    const expected = crypto
-      .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
-      .update(paymentId + '|' + subscriptionId)
-      .digest('hex');
-
-    if (!validSignature(expected, signature)) {
-      return res.status(400).json({
-        error: 'Payment verification failed.'
-      });
-    }
-
-    order.paymentId = paymentId;
-    order.paymentVerified = true;
-    order.verificationReceivedAt = new Date().toISOString();
-
+    order.utr = utr;
+    order.paymentStatus = 'utr_submitted';
+    order.paymentSubmittedAt = new Date().toISOString();
     saveOrders(orders);
 
     res.json({
-      verified: true,
-      message: 'Payment signature verified.'
+      received: true,
+      message: 'Payment details received.'
     });
-
   } catch (error) {
     console.error(error);
-
     res.status(500).json({
-      error: 'Payment verification error.'
+      error: 'Could not save payment details.'
     });
   }
 });
